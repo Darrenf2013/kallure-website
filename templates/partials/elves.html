@@ -1,0 +1,34 @@
+{# Trixie and Dixie, the K. Allure Christmas elves. christmas.js hides them behind photos. #}
+{% macro elf(name, hat, trim, message, side) %}
+<template id="elf-{{ name|lower }}">
+    <button class="elf elf-{{ side }}" type="button" aria-expanded="false" aria-label="{{ name }} the elf is hiding here. Say hello">
+        <span class="elf-bubble" role="status"><strong>{{ name }}</strong>{{ message }}</span>
+        <svg viewBox="0 0 100 130" aria-hidden="true">
+            <path d="M24 130C24 111 76 111 76 130Z" fill="{{ hat }}"/>
+            <circle cx="50" cy="118" r="2.2" fill="#d4b27a"/>
+            <path d="M27 80L7 64L31 92Z" fill="#f2cdb8"/>
+            <path d="M73 80L93 64L69 92Z" fill="#f2cdb8"/>
+            <circle cx="50" cy="86" r="25" fill="#f2cdb8"/>
+            {% if trim == 'curls' %}
+            <path d="M30 66c-4 6-2 12 3 13M70 66c4 6 2 12-3 13" stroke="#b48a4a" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+            {% else %}
+            <g fill="#c98f7c"><circle cx="38" cy="90" r="1.1"/><circle cx="42" cy="93" r="1.1"/><circle cx="35" cy="94" r="1.1"/><circle cx="62" cy="90" r="1.1"/><circle cx="58" cy="93" r="1.1"/><circle cx="65" cy="94" r="1.1"/></g>
+            {% endif %}
+            <ellipse cx="41" cy="83" rx="2.7" ry="3.5" fill="#2a1a1d"/>
+            <ellipse cx="59" cy="83" rx="2.7" ry="3.5" fill="#2a1a1d"/>
+            <circle cx="42" cy="82" r="0.9" fill="#fff"/>
+            <circle cx="60" cy="82" r="0.9" fill="#fff"/>
+            <circle cx="35" cy="92" r="4" fill="#e8a39b" opacity="0.55"/>
+            <circle cx="65" cy="92" r="4" fill="#e8a39b" opacity="0.55"/>
+            <path d="M44 96q6 5 12 0" stroke="#2a1a1d" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <path d="M22 60C30 31 55 15 83 10C74 23 72 41 78 60Z" fill="{{ hat }}"/>
+            <circle cx="84" cy="9" r="7" fill="#d4b27a"/>
+            <rect x="16" y="54" width="68" height="12" rx="6" fill="#fffaf7"/>
+            <circle cx="27" cy="121" r="8" fill="{{ hat }}"/>
+            <circle cx="73" cy="121" r="8" fill="{{ hat }}"/>
+        </svg>
+    </button>
+</template>
+{% endmacro %}
+{{ elf('Trixie', '#7a2335', 'curls', "Psst! A K. Allure gift voucher fits in every stocking.", 'right') }}
+{{ elf('Dixie', '#2f4a3a', 'freckles', "Don't tell Santa, but Karolina's December fills up fast. Book early!", 'left') }}

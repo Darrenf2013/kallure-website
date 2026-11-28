@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% from "partials/macros.html" import page_hero, treatment_card, gallery, menu, faq, faq_schema, breadcrumb_schema, book_band %}
+
+{% block title %}Brow Lamination & Lash Lifts in Enniscorthy | Brows & Lashes | K. Allure{% endblock %}
+{% block description %}Brow lamination, brow wax and tint, hybrid tint, lash lifts, Korean lash lifts and lash tints in Enniscorthy, Co. Wexford. See prices and book online with K. Allure.{% endblock %}
+
+{% block structured_data %}
+{{ breadcrumb_schema('Brows & lashes') }}
+{{ faq_schema(faqs) }}
+{% endblock %}
+
+{% block content %}
+
+{{ page_hero('Brows & lashes in Enniscorthy', 'Brow lamination, wax and tint, hybrid tint and lash lifts for fuller brows and lifted lashes that frame your face for weeks.', booking_url) }}
+
+<p class="patch-note">Brow and lash appointments need a patch test at least 48 hours before your appointment.</p>
+
+<section id="brows" class="treatments">
+    <h2 class="reveal-heading">Brows</h2>
+    <div class="treatment-grid treatment-grid-3">
+        {% for t in brows %}{{ treatment_card(t, booking_url) }}{% endfor %}
+    </div>
+</section>
+
+<section id="lashes" class="treatments treatments-alt">
+    <h2 class="reveal-heading">Lashes</h2>
+    <div class="treatment-grid treatment-grid-3">
+        {% for t in lashes %}{{ treatment_card(t, booking_url) }}{% endfor %}
+    </div>
+</section>
+
+{{ gallery(work, 'Brows & Lashes by Karolina') }}
+
+<section id="prices" class="services">
+    <div class="section-head">
+        <h2 class="reveal-heading">Brow &amp; Lash Prices</h2>
+        <p>Prices are per appointment and match the online booking.</p>
+    </div>
+    {{ menu(menus) }}
+</section>
+
+{{ faq(faqs, 'Brow & lash questions') }}
+
+{{ book_band('Book your brows or lashes', 'Remember your patch test at least 48 hours before. You can book both online.', booking_url) }}
+
+{% endblock %}

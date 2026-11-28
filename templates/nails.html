@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% from "partials/macros.html" import page_hero, treatment_card, gallery, menu, faq, faq_schema, breadcrumb_schema, book_band %}
+
+{% block title %}Gel Nails & BIAB in Enniscorthy | Nail Extensions & Nail Art | K. Allure{% endblock %}
+{% block description %}BIAB, gel nail extensions, French tips and nail art in Enniscorthy, Co. Wexford. See photos and prices from €40, and book your nails online with K. Allure.{% endblock %}
+
+{% block structured_data %}
+{{ breadcrumb_schema('Nails') }}
+{{ faq_schema(faqs) }}
+{% endblock %}
+
+{% block content %}
+
+{{ page_hero('Nails in Enniscorthy', 'BIAB, gel extensions, French tips and custom nail art, shaped by hand with detailed prep and cuticle care for a finish that lasts until your next appointment.', booking_url) }}
+
+<section class="treatments">
+    <h2 class="reveal-heading">Nail Treatments</h2>
+    <div class="treatment-grid">
+        {% for t in treatments %}{{ treatment_card(t, booking_url) }}{% endfor %}
+    </div>
+</section>
+
+{{ gallery(work, "More of Karolina's nails") }}
+
+<section id="prices" class="services">
+    <div class="section-head">
+        <h2 class="reveal-heading">Nail Prices</h2>
+        <p>Prices are per appointment and match the online booking.</p>
+    </div>
+    {{ menu(menus) }}
+    <aside class="menu-notes">
+        <h3>Before You Book</h3>
+        <ul>
+            <li>Nails worn longer than 4 weeks are charged at full price.</li>
+            <li>For a French tip or nail art, add it to your booking to allow extra time. Send a picture of detailed designs for a quote.</li>
+        </ul>
+    </aside>
+</section>
+
+{{ faq(faqs, 'Nail questions') }}
+
+{{ book_band('Ready for your next set?', 'See live availability and book your nails online in a minute.', booking_url) }}
+
+{% endblock %}

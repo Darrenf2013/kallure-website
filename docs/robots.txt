@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kallure.ie/sitemap.xml

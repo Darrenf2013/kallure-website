@@ -1,0 +1,21 @@
+{# Christmas gift vouchers (shown 1 Nov to 26 Dec) #}
+<section id="vouchers" class="vouchers xmas-only">
+    <div class="vouchers-inner">
+        <div class="voucher-card" aria-hidden="true">
+            <span class="voucher-label">Gift voucher</span>
+            <span class="voucher-brand">K. Allure</span>
+            <span class="voucher-sub">Nails, Brows &amp; Lashes</span>
+        </div>
+        <div class="vouchers-copy">
+            <h2 class="reveal-heading">Give the Gift of Allure This Christmas</h2>
+            <p>A K. Allure gift voucher is the present that always gets used. Choose any amount, to spend on nails, brows or lashes in the new year.</p>
+            {% if voucher_url %}
+            <a class="btn btn-gilt" href="{{ voucher_url }}" target="_blank" rel="noopener">Buy a gift voucher</a>
+            <p class="vouchers-note">Delivered by email, ready to print or forward.</p>
+            {% else %}
+            <a class="btn btn-gilt" href="{{ facebook_url }}" target="_blank" rel="noopener">Message Karolina for a voucher</a>
+            <p class="vouchers-note">Send a message on Facebook with the amount you'd like, and Karolina will arrange your voucher.</p>
+            {% endif %}
+        </div>
+    </div>
+</section>

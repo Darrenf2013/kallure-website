@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+    
+    <url>
+        <loc>https://kallure.ie/</loc>
+        <changefreq>monthly</changefreq>
+    </url>
+    
+    <url>
+        <loc>https://kallure.ie/nails</loc>
+        <changefreq>monthly</changefreq>
+    </url>
+    
+    <url>
+        <loc>https://kallure.ie/brows-and-lashes</loc>
+        <changefreq>monthly</changefreq>
+    </url>
+    
+    <url>
+        <loc>https://kallure.ie/about</loc>
+        <changefreq>monthly</changefreq>
+    </url>
+    
+</urlset>

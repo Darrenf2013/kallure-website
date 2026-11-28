@@ -1,0 +1,29 @@
+{# Visit us: where to find K. Allure inside Skinera, and who else is in the building #}
+<section id="visit" class="visit">
+    <div class="visit-inner">
+        <figure class="visit-photo reveal-image">
+            <img src="{{ url_for('static', filename='img/skinera-shopfront.jpg') }}" alt="The Skinera shopfront at 1 Cathedral Street, Enniscorthy, where K. Allure has its own room" width="582" height="377" loading="lazy">
+            <figcaption>Look for the Skinera shopfront on Cathedral Street. <small>Image: Google</small></figcaption>
+        </figure>
+        <div class="visit-copy">
+            <h2 class="reveal-heading">Come and Visit</h2>
+            <address>
+                Inside {{ address.venue }}<br>
+                {{ address.street }}<br>
+                {{ address.town }}, {{ address.county }}<br>
+                {{ address.eircode }}<br>
+                <a class="link-gilt" href="mailto:{{ email }}">{{ email }}</a>
+            </address>
+            <p>K. Allure has its own room inside {{ address.venue }}. While you're there, discover the rest of the building:</p>
+            <ul class="neighbours">
+                {% for n in neighbours %}
+                <li>{% if n.url %}<a class="link-gilt" href="{{ n.url }}" target="_blank" rel="noopener">{{ n.name }}</a>{% else %}{{ n.name }}{% endif %}{% if n.offer %} for {{ n.offer }}{% endif %}</li>
+                {% endfor %}
+            </ul>
+            <div class="visit-actions">
+                <a class="btn btn-gilt" href="{{ booking_url }}" target="_blank" rel="noopener">Book an appointment</a>
+                <a class="link-gilt" href="https://www.google.com/maps/search/?api=1&query=Skinera+1+Cathedral+Street+Enniscorthy" target="_blank" rel="noopener">Open in Google Maps</a>
+            </div>
+        </div>
+    </div>
+</section>

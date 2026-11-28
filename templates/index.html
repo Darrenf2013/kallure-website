@@ -1,0 +1,150 @@
+{% extends 'base.html' %}
+{% from "partials/macros.html" import photo %}
+
+{% block structured_data %}
+{% set offers = [] %}
+{% for group in services %}{% for name, duration, price in group.prices %}{% if price.startswith('€') %}
+{% set _ = offers.append({"@type": "Offer", "name": name, "category": group.name, "price": price[1:], "priceCurrency": "EUR"}) %}
+{% endif %}{% endfor %}{% endfor %}
+{% set images = [url_for('static', filename='img/badge.jpg', _external=True)] %}
+{% for piece in work %}{% set _ = images.append(url_for('static', filename='img/work/' ~ piece.file, _external=True)) %}{% endfor %}
+<script type="application/ld+json">
+{{ {
+    "@context": "https://schema.org",
+    "@type": ["BeautySalon", "NailSalon"],
+    "name": "K. Allure",
+    "alternateName": "K. Allure Nails, Brows & Lashes",
+    "slogan": "Enhancing natural beauty with a touch of allure",
+    "description": "Nail, brow and lash salon in Enniscorthy, Co. Wexford offering gel nail extensions, BIAB, nail art, brow lamination, brow wax and tint, lash lifts, Korean lash lifts and lash tints.",
+    "url": request.url_root,
+    "image": images,
+    "logo": url_for('static', filename='img/badge.jpg', _external=True),
+    "address": {
+        "@type": "PostalAddress",
+        "streetAddress": address.street,
+        "addressLocality": address.town,
+        "addressRegion": "County Wexford",
+        "postalCode": address.eircode,
+        "addressCountry": address.country
+    },
+    "containedInPlace": {"@type": "BeautySalon", "name": address.venue, "address": {"@type": "PostalAddress", "streetAddress": address.street, "addressLocality": address.town, "addressCountry": address.country}, "sameAs": [neighbours[0].url]},
+    "areaServed": ["Enniscorthy", "County Wexford"],
+    "priceRange": "€5–€60",
+    "currenciesAccepted": "EUR",
+    "email": email,
+    "sameAs": [facebook_url, instagram_url],
+    "potentialAction": {"@type": "ReserveAction", "target": booking_url},
+    "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Nails, brows and lashes", "itemListElement": offers}
+} | tojson }}
+</script>
+{% endblock %}
+
+{% block content %}
+
+<!-- Hero -->
+<section class="hero">
+    <div class="hero-copy">
+        <h1>Nails, Brows &amp; Lashes in Enniscorthy</h1>
+        <p class="hero-lede">Gel nails, BIAB, brow lamination and lash lifts at K. Allure, 1 Cathedral Street. Enhancing natural beauty with a touch of allure.</p>
+        <div class="hero-actions">
+            <a class="btn btn-gilt" href="{{ booking_url }}" target="_blank" rel="noopener">Book an appointment</a>
+            <a class="btn btn-ghost" href="#treatments">See treatments</a>
+        </div>
+        <p class="hero-gift xmas-only"><a href="#vouchers">Christmas gift vouchers are here</a></p>
+    </div>
+
+    <figure class="medallion">
+        <svg class="medallion-ring" viewBox="0 0 200 200" aria-hidden="true">
+            <circle cx="100" cy="100" r="97" />
+            <g class="ring-orbit"><circle class="ring-orb" cx="100" cy="3" r="2.4" /></g>
+        </svg>
+        {% if karolina_photo %}
+        {# The badge turns to show Karolina: once on arrival, then on hover or tap #}
+        <button class="medallion-flip" type="button" aria-pressed="false" aria-label="Turn the badge to meet Karolina">
+            <span class="medallion-card">
+                <span class="medallion-face medallion-front">
+                    <img src="{{ url_for('static', filename='img/badge.jpg') }}" alt="K. Allure nail, brow and lash salon logo" width="1254" height="1254" fetchpriority="high">
+                </span>
+                <span class="medallion-face medallion-back">
+                    <img src="{{ url_for('static', filename='img/' ~ karolina_photo) }}" alt="Karolina of K. Allure with her daughter" loading="lazy">
+                    <span class="medallion-name">Karolina</span>
+                </span>
+            </span>
+        </button>
+        {% else %}
+        <img src="{{ url_for('static', filename='img/badge.jpg') }}" alt="K. Allure nail, brow and lash salon logo" width="1254" height="1254" fetchpriority="high">
+        {% endif %}
+    </figure>
+</section>
+
+{% include "partials/vouchers.html" %}
+
+<!-- Nails, brows, lashes: alternating photo bands -->
+<section id="treatments" class="specialities">
+    {% for s in specialities %}
+    <article class="speciality{% if loop.index is even %} speciality-flip{% endif %}">
+        <figure class="speciality-photo reveal-image">
+            {{ photo(s.image, s.alt) }}
+        </figure>
+        <div class="speciality-copy">
+            <h2 class="reveal-heading">{{ s.title|title_case }}</h2>
+            <p class="speciality-price">{{ s.price }}</p>
+            <p>{{ s.text }}</p>
+            <a class="btn btn-ink" href="{{ s.url }}">{{ s.link }}</a>
+        </div>
+    </article>
+    {% endfor %}
+</section>
+
+<!-- Recent work -->
+<section id="work" class="work">
+    <div class="work-inner">
+        <h2 class="reveal-heading">Recent Work</h2>
+        <div class="work-grid">
+            {% for piece in work %}
+            <figure class="work-piece reveal-image">
+                <img src="{{ url_for('static', filename='img/work/' ~ piece.file) }}" alt="{{ piece.alt }}" width="1440" height="1440" loading="lazy">
+                <figcaption>{{ piece.caption|title_case }}</figcaption>
+            </figure>
+            {% endfor %}
+            <a class="work-more" href="{{ facebook_url }}" target="_blank" rel="noopener">
+                <span class="work-more-title">See every new set first</span>
+                <span>Karolina posts her latest nails, brows and lashes on Facebook.</span>
+                <span class="link-gilt">Follow K. Allure</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Reviews -->
+<section id="reviews" class="reviews">
+    <h2 class="reveal-heading">The Best in the Business, Say Her Clients</h2>
+    {% set lead, lead_name = reviews[0] %}
+    <figure class="review-lead">
+        <blockquote>{{ lead }}</blockquote>
+        <figcaption>{{ lead_name }}</figcaption>
+    </figure>
+    <div class="review-grid reveal-fade">
+        {% for quote, name in reviews[1:] %}
+        <figure class="review">
+            <blockquote>{{ quote }}</blockquote>
+            <figcaption>{{ name }}</figcaption>
+        </figure>
+        {% endfor %}
+    </div>
+    <a class="link-gilt" href="https://www.google.com/maps/search/?api=1&query=K.+Allure+1+Cathedral+Street+Enniscorthy" target="_blank" rel="noopener">Read more reviews on Google</a>
+</section>
+
+<!-- Meet Karolina -->
+<section class="about">
+    <div class="about-inner">
+        {% if karolina_photo %}<img class="about-portrait" src="{{ url_for('static', filename='img/' ~ karolina_photo) }}" alt="Karolina of K. Allure with her daughter" loading="lazy">{% endif %}
+        <h2 class="reveal-heading">Meet Karolina</h2>
+        <p>K. Allure is a one-woman beauty studio in Enniscorthy built on precision and taste. Karolina brings a European eye for detail to every appointment, from structured gel extensions to soft, laminated brows and lifted lashes.</p>
+        <a class="link-gilt" href="{{ url_for('about') }}">Read Karolina's story</a>
+    </div>
+</section>
+
+{% include "partials/visit.html" %}
+
+{% endblock %}

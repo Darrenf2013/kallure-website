@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% from "partials/macros.html" import photo, faq, faq_schema, breadcrumb_schema %}
+
+{% block title %}About Karolina & K. Allure | Visit Us Inside Skinera, Enniscorthy{% endblock %}
+{% block description %}Meet Karolina, the nail, brow and lash artist behind K. Allure. Find her studio inside Skinera, 1 Cathedral Street, Enniscorthy, Co. Wexford, Y21 TE27.{% endblock %}
+
+{% block structured_data %}
+{{ breadcrumb_schema('About & visit') }}
+{{ faq_schema(faqs) }}
+{% endblock %}
+
+{% block content %}
+
+<section class="story">
+    <div class="story-inner">
+        <figure class="story-portrait reveal-image">
+            {# Set KAROLINA_PHOTO in main.py to show her portrait here #}
+            {{ photo(karolina_photo, 'Karolina of K. Allure with her daughter', 1200, 1200) }}
+        </figure>
+        <div class="story-copy">
+            <h1>Meet Karolina</h1>
+            <p>K. Allure is a one-woman beauty studio in Enniscorthy built on precision and taste. Karolina brings a European eye for detail to every appointment, from structured gel extensions to soft, laminated brows and lifted lashes.</p>
+            <p>Many of her clients have been coming to her for five, six, even eight years. The aim is never to change your face. It is to bring out what is already there, polished to perfection.</p>
+            <a class="btn btn-gilt" href="{{ booking_url }}" target="_blank" rel="noopener">Book with Karolina</a>
+        </div>
+    </div>
+</section>
+
+<section class="station">
+    <div class="station-inner">
+        <div class="station-copy">
+            <h2 class="reveal-heading">Her Station</h2>
+            <p>Karolina works from a bright, calm room of her own inside Skinera, set up for precise work and relaxed, unhurried appointments.</p>
+        </div>
+        <figure class="station-video reveal-image">
+            <video src="{{ url_for('static', filename='video/nail-station.mp4') }}" poster="{{ url_for('static', filename='video/nail-station-poster.jpg') }}" muted loop playsinline preload="metadata" data-autoplay aria-label="Karolina's nail station at K. Allure"></video>
+        </figure>
+    </div>
+</section>
+
+{% include "partials/visit.html" %}
+
+{{ faq(faqs) }}
+
+{% endblock %}
