@@ -209,35 +209,76 @@ a { color: inherit; }
 .site-nav nav a:hover { opacity: 1; color: var(--gilt-light); }
 
 .nav-mobile { display: none; position: relative; }
+/* Menu button: a small floating circle, matching the social pills */
 .nav-mobile summary {
     list-style: none;
     cursor: pointer;
     display: grid;
+    place-content: center;
     gap: 6px;
-    padding: 0.75rem 0.25rem;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background: #fff;
+    border: 1px solid rgba(180, 138, 74, 0.35);
+    box-shadow: 0 6px 18px rgba(59, 21, 32, 0.12);
+    transition: transform 0.25s, box-shadow 0.25s;
 }
+.nav-mobile summary:active { transform: scale(0.94); }
+.nav-mobile[open] summary { box-shadow: 0 0 0 4px rgba(212, 178, 122, 0.25), 0 6px 18px rgba(59, 21, 32, 0.12); }
 .nav-mobile summary::-webkit-details-marker { display: none; }
 .nav-mobile summary span {
     display: block;
-    width: 24px;
+    width: 20px;
     height: 1.5px;
     background: currentColor;
     transition: transform 0.3s;
 }
 .nav-mobile[open] summary span:first-child { transform: translateY(3.75px) rotate(45deg); }
 .nav-mobile[open] summary span:last-child { transform: translateY(-3.75px) rotate(-45deg); }
+/* The menu: a rounded, frosted card that floats down from the button */
 .nav-mobile nav {
     position: absolute;
     right: 0;
     top: calc(100% + 0.75rem);
-    min-width: 14rem;
-    padding: 1rem 1.5rem;
-    background: var(--snow);
-    border: 1px solid rgba(180, 138, 74, 0.35);
-    box-shadow: 0 20px 50px rgba(42, 14, 22, 0.15);
+    width: max-content;
+    min-width: 12rem;
+    padding: 0.6rem;
+    border-radius: 1.4rem;
+    background: rgba(255, 255, 255, 0.94);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(180, 138, 74, 0.25);
+    box-shadow: 0 24px 60px rgba(42, 14, 22, 0.18);
+    transform-origin: top right;
+    animation: menu-in 0.35s cubic-bezier(0.34, 1.4, 0.64, 1);
 }
-.nav-mobile nav ul { flex-direction: column; gap: 0; }
-.nav-mobile nav a { display: block; padding: 0.7rem 0; font-size: 1.05rem; }
+.nav-mobile nav ul { flex-direction: column; gap: 0.2rem; }
+.nav-mobile li { animation: menu-item-in 0.4s backwards; }
+.nav-mobile li:nth-child(2) { animation-delay: 0.04s; }
+.nav-mobile li:nth-child(3) { animation-delay: 0.08s; }
+.nav-mobile li:nth-child(4) { animation-delay: 0.12s; }
+.nav-mobile li:nth-child(5) { animation-delay: 0.16s; }
+.site-nav .nav-mobile nav a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 0.8rem 1rem;
+    border-radius: 0.9rem;
+    font-size: 1.05rem;
+    opacity: 1;
+    transition: background-color 0.2s, transform 0.2s;
+}
+.site-nav .nav-mobile nav a::after { content: "\2192"; color: var(--gilt); opacity: 0.6; transition: transform 0.2s; }
+.site-nav .nav-mobile nav a:hover,
+.site-nav .nav-mobile nav a:active { background: var(--blush); color: var(--oxblood); transform: translateX(2px); }
+.site-nav .nav-mobile nav a:hover::after { transform: translateX(3px); }
+.site-nav .nav-mobile nav a[aria-current="page"] { background: var(--blush); color: var(--oxblood); font-weight: 500; }
+.site-nav .nav-mobile nav a[aria-current="page"]::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--gilt); opacity: 1; }
+.site-nav .nav-mobile .nav-gift { color: var(--gilt); }
+@keyframes menu-in { from { opacity: 0; transform: translateX(14px) scale(0.92); } }
+@keyframes menu-item-in { from { opacity: 0; transform: translateX(10px); } }
 
 /* ---------- Hero ---------- */
 .hero {
@@ -468,17 +509,24 @@ html:not(.christmas) .xmas-only { display: none !important; }
     animation: voucher-drop 4.8s ease-in-out forwards;
 }
 /* Falls all the way to the bottom of the screen, bounces and settles,
-   then slides along the bottom into the gift icon in the right-hand corner */
+   then slides along the bottom into the gift icon in the right-hand corner.
+   --floor is the visible screen height: on phones 100vh includes the space
+   under the browser's address bar, so svh (small viewport) is used where
+   supported, minus the home-bar area on iPhones. */
+.voucher-drop { --floor: calc(100vh - env(safe-area-inset-bottom, 0px)); }
+@supports (height: 100svh) {
+    .voucher-drop { --floor: calc(100svh - env(safe-area-inset-bottom, 0px)); }
+}
 @keyframes voucher-drop {
     0%   { transform: translateY(-130%) rotate(-8deg); }
-    28%  { transform: translateY(calc(100vh - 100% - 1rem)) rotate(4deg); }
-    36%  { transform: translateY(calc(100vh - 100% - 3.5rem)) rotate(-2deg); }
-    44%  { transform: translateY(calc(100vh - 100% - 1rem)) rotate(1deg); }
-    50%  { transform: translateY(calc(100vh - 100% - 1.6rem)) rotate(0); }
-    54%  { transform: translateY(calc(100vh - 100% - 1rem)) rotate(0); }
-    66%  { transform: translateY(calc(100vh - 100% - 1rem)) rotate(0); opacity: 1; }
-    92%  { transform: translate(calc(50vw - 2.6rem), calc(100vh - 50% - 2.6rem)) rotate(10deg) scale(0.15); opacity: 1; }
-    100% { transform: translate(calc(50vw - 2.6rem), calc(100vh - 50% - 2.6rem)) rotate(10deg) scale(0.1); opacity: 0; }
+    28%  { transform: translateY(calc(var(--floor) - 100% - 1rem)) rotate(4deg); }
+    36%  { transform: translateY(calc(var(--floor) - 100% - 3.5rem)) rotate(-2deg); }
+    44%  { transform: translateY(calc(var(--floor) - 100% - 1rem)) rotate(1deg); }
+    50%  { transform: translateY(calc(var(--floor) - 100% - 1.6rem)) rotate(0); }
+    54%  { transform: translateY(calc(var(--floor) - 100% - 1rem)) rotate(0); }
+    66%  { transform: translateY(calc(var(--floor) - 100% - 1rem)) rotate(0); opacity: 1; }
+    92%  { transform: translate(calc(50vw - 2.6rem), calc(var(--floor) - 50% - 2.6rem)) rotate(10deg) scale(0.15); opacity: 1; }
+    100% { transform: translate(calc(50vw - 2.6rem), calc(var(--floor) - 50% - 2.6rem)) rotate(10deg) scale(0.1); opacity: 0; }
 }
 
 .voucher-tab {
@@ -1199,7 +1247,7 @@ html:not(.christmas) .xmas-only { display: none !important; }
     /* room for the two-row top bar */
     .page-hero, .story { padding-top: 10.5rem; }
     .site-nav .nav-desktop { display: none; }
-    .site-nav .btn { margin-left: auto; }
+    .site-nav .social-pills + .btn { margin-left: auto; }
     .nav-mobile { display: block; }
     .site-nav { gap: 1rem; }
 
@@ -1287,6 +1335,7 @@ html:not(.christmas) .xmas-only { display: none !important; }
 
 @media (prefers-reduced-motion: reduce) {
     .voucher-drop { display: none; }
+    .nav-mobile nav, .nav-mobile li { animation: none; }
     html { scroll-behavior: auto; }
     .medallion img,
     .medallion-ring circle { animation: none; }
@@ -1295,6 +1344,13 @@ html:not(.christmas) .xmas-only { display: none !important; }
     .elf { transition: none; }
     .medallion-flip { animation: none; }
     .medallion-card { transition: none; }
+}
+
+/* Very small phones: keep the wordmark, Book now and menu button on one line */
+@media (max-width: 360px) {
+    .site-nav { gap: 0.6rem; }
+    .site-nav .wordmark { font-size: 1.25rem; }
+    .nav-mobile summary { width: 2.5rem; height: 2.5rem; }
 }
 
 /* ---------- Privacy notice ---------- */

@@ -139,6 +139,14 @@
         requestAnimationFrame(function () { update(); ticking = false; });
     }
 
+    // Mobile menu: close it when a link is tapped or when tapping anywhere else
+    var menu = document.querySelector('.nav-mobile');
+    if (menu) {
+        document.addEventListener('click', function (e) {
+            if (menu.open && (!menu.contains(e.target) || e.target.closest('a'))) menu.open = false;
+        });
+    }
+
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
     update();
