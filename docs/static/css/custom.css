@@ -241,7 +241,8 @@ a { color: inherit; }
     position: absolute;
     right: 0;
     top: calc(100% + 0.75rem);
-    width: min(17rem, calc(100vw - 2 * var(--gutter)));
+    width: max-content;
+    min-width: 12rem;
     padding: 0.6rem;
     border-radius: 1.4rem;
     background: rgba(255, 255, 255, 0.94);
@@ -262,6 +263,7 @@ a { color: inherit; }
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 1.25rem;
     padding: 0.8rem 1rem;
     border-radius: 0.9rem;
     font-size: 1.05rem;
@@ -275,8 +277,8 @@ a { color: inherit; }
 .site-nav .nav-mobile nav a[aria-current="page"] { background: var(--blush); color: var(--oxblood); font-weight: 500; }
 .site-nav .nav-mobile nav a[aria-current="page"]::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--gilt); opacity: 1; }
 .site-nav .nav-mobile .nav-gift { color: var(--gilt); }
-@keyframes menu-in { from { opacity: 0; transform: translateY(-8px) scale(0.92); } }
-@keyframes menu-item-in { from { opacity: 0; transform: translateY(-6px); } }
+@keyframes menu-in { from { opacity: 0; transform: translateX(14px) scale(0.92); } }
+@keyframes menu-item-in { from { opacity: 0; transform: translateX(10px); } }
 
 /* ---------- Hero ---------- */
 .hero {
@@ -1245,7 +1247,7 @@ html:not(.christmas) .xmas-only { display: none !important; }
     /* room for the two-row top bar */
     .page-hero, .story { padding-top: 10.5rem; }
     .site-nav .nav-desktop { display: none; }
-    .site-nav .btn { margin-left: auto; }
+    .site-nav .social-pills + .btn { margin-left: auto; }
     .nav-mobile { display: block; }
     .site-nav { gap: 1rem; }
 
@@ -1342,6 +1344,13 @@ html:not(.christmas) .xmas-only { display: none !important; }
     .elf { transition: none; }
     .medallion-flip { animation: none; }
     .medallion-card { transition: none; }
+}
+
+/* Very small phones: keep the wordmark, Book now and menu button on one line */
+@media (max-width: 360px) {
+    .site-nav { gap: 0.6rem; }
+    .site-nav .wordmark { font-size: 1.25rem; }
+    .nav-mobile summary { width: 2.5rem; height: 2.5rem; }
 }
 
 /* ---------- Privacy notice ---------- */
