@@ -42,7 +42,7 @@
                 {% for endpoint, label in pages %}
                 <li><a href="{{ url_for(endpoint) }}"{% if request.endpoint == endpoint %} aria-current="page"{% endif %}>{{ label|title_case }}</a></li>
                 {% endfor %}
-                <li class="xmas-only"><a class="nav-gift" href="{{ url_for('index', _anchor='vouchers') }}">Gift Vouchers</a></li>
+                <li><a class="nav-gift" href="{{ url_for('index', _anchor='vouchers') }}">Gift Vouchers</a></li>
             </ul>
         </nav>
         <div class="social-pills">
@@ -58,7 +58,7 @@
                     {% for endpoint, label in pages %}
                     <li><a href="{{ url_for(endpoint) }}"{% if request.endpoint == endpoint %} aria-current="page"{% endif %}>{{ label|title_case }}</a></li>
                     {% endfor %}
-                    <li class="xmas-only"><a class="nav-gift" href="{{ url_for('index', _anchor='vouchers') }}">Gift Vouchers</a></li>
+                    <li><a class="nav-gift" href="{{ url_for('index', _anchor='vouchers') }}">Gift Vouchers</a></li>
                 </ul>
             </nav>
         </details>
