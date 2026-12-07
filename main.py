@@ -10,8 +10,6 @@ app.config['TRUSTED_HOSTS'] = os.environ.get('TRUSTED_HOSTS', 'localhost,127.0.0
 
 BOOKING_URL = "https://bookings.gettimely.com/kallurenailslashesbrows/book"
 FACEBOOK_URL = "https://www.facebook.com/nailsbykarolina2/"
-# Karolina's email, shown in the footer, on About & Visit and in the privacy notice
-EMAIL = "Kkaorlina@gmail.com"
 # Karolina's Instagram
 INSTAGRAM_URL = "https://www.instagram.com/k.allure___/"
 
@@ -275,7 +273,6 @@ def inject_globals():
         "booking_url": BOOKING_URL,
         "facebook_url": FACEBOOK_URL,
         "instagram_url": INSTAGRAM_URL,
-        "email": EMAIL,
         "year": date.today().year,
         "voucher_url": VOUCHER_URL,
         "karolina_photo": KAROLINA_PHOTO,

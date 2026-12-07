@@ -23,7 +23,7 @@ Everything editable lives at the top of `main.py`:
 - `TREATMENTS` — the treatment cards on the Nails and Brows & lashes pages
 - `REVIEWS`, `FAQS`, `WORK` — reviews, questions and portfolio photos
 - `VOUCHER_URL` — set once gift vouchers are on sale in Timely
-- `EMAIL`, `INSTAGRAM_URL`, `FACEBOOK_URL`, `BOOKING_URL`
+- `INSTAGRAM_URL`, `FACEBOOK_URL`, `BOOKING_URL`
 - `KAROLINA_PHOTO`, `ADDRESS`, `NEIGHBOURS`
 
 Photos go in `static/img/` (portfolio work in `static/img/work/`).
