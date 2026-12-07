@@ -179,11 +179,11 @@ TREATMENTS = [
      "image": "brow-lamination-before-after.jpg", "alt": "Before and after brow lamination by K. Allure, Enniscorthy"},
     {"page": "brows", "title": "Brow wax & tint",
      "services": ["Wax & Tint"],
-     "text": "Waxing to clean up and define your natural shape, with a custom tint for depth, colour and fullness.",
+     "text": "Waxing to clean up and define your natural shape, with a custom Tint for depth, colour and fullness.",
      "image": None, "alt": "Brow wax and tint by K. Allure, Enniscorthy"},
     {"page": "brows", "title": "Hybrid tint",
      "services": ["Wax & Hybrid Tint"],
-     "text": "A longer-lasting tint that stains both the brow hairs and the skin, for a softly filled-in, made-up look.",
+     "text": "A longer-lasting Tint that stains both the brow hairs and the skin, for a softly filled-in, made-up look.",
      "image": None, "alt": "Hybrid tinted brows by K. Allure, Enniscorthy"},
     {"page": "lashes", "title": "Lash lift",
      "services": ["Lash Lift"],
@@ -209,12 +209,12 @@ FAQS = {
          "Nails worn longer than 4 weeks are charged at full price, so most clients book their refill within 4 weeks."),
     ],
     "brows_lashes": [
-        ("Do I need a patch test for Brow Lamination, a Lash Lift or a tint?",
+        ("Do I need a patch test for Brow Lamination, a Lash Lift or a Tint?",
          "Yes. Brow and lash appointments need a patch test at least 48 hours before your appointment."),
         ("How long does a Lash Lift last?",
          "A Lash Lift or Korean Lash Lift typically lasts 6 to 8 weeks with proper aftercare."),
-        ("What is the difference between a tint and a Hybrid Tint?",
-         "A standard tint colours the brow hairs. A Hybrid Tint stains the hairs and the skin underneath, for a fuller, longer-lasting, softly filled-in look."),
+        ("What is the difference between a Tint and a Hybrid Tint?",
+         "A Standard Tint colours the brow hairs. A Hybrid Tint stains the hairs and the skin underneath, for a fuller, longer-lasting, softly filled-in look."),
     ],
     "general": [
         ("Where is K. Allure?",
@@ -222,7 +222,7 @@ FAQS = {
         ("How do I book a nail, brow or lash appointment?",
          "Book online through Timely, where you can see live availability and choose your service."),
         ("Can I buy a gift voucher?",
-         "Yes. Gift vouchers can be used for any nail, brow or lash treatment."),
+         "Yes. Gift vouchers can be used for any Nail, Brow or Lash Treatment."),
     ],
 }
 
