@@ -43,7 +43,7 @@ NEIGHBOURS = [
 SERVICES = [
     {
         "name": "Nails",
-        "intro": "BIAB and gel nail extensions in Enniscorthy, with detailed prep, cuticle care and a flawless finish in your chosen colour, French tip or custom nail art.",
+        "intro": "BIAB and Gel Nail Extensions in Enniscorthy, with detailed prep, cuticle care and a flawless finish in your chosen colour, French Tip or custom Nail Art.",
         "prices": [
             ("BIAB Fresh Set", "1 hr", "€40"),
             ("BIAB Refill & Plain Colour Only", "1 hr 30 min", "€45"),
@@ -62,7 +62,7 @@ SERVICES = [
     },
     {
         "name": "Brows",
-        "intro": "Brow lamination, wax and tint, and hybrid tint for fuller, defined brows shaped to suit your face.",
+        "intro": "Brow Lamination, Wax and Tint, and Hybrid Tint for fuller, defined brows shaped to suit your face.",
         "prices": [
             ("Wax & Tint", "30 min", "€20"),
             ("Brow Wax", "20 min", "€10"),
@@ -74,7 +74,7 @@ SERVICES = [
     },
     {
         "name": "Lashes",
-        "intro": "Lash lifts, Korean lash lifts and lash tints for a lifted, mascara-free look that lasts 6 to 8 weeks.",
+        "intro": "Lash Lifts, Korean Lash Lifts and Lash Tints for a lifted, mascara-free look that lasts 6 to 8 weeks.",
         "prices": [
             ("Lash Lift", "1 hr", "€50"),
             ("Korean Lash Lift", "1 hr 10 min", "€55"),
@@ -167,7 +167,7 @@ TREATMENTS = [
      "image": "autumn-red-gold-almond-extensions.jpg", "alt": "Burgundy almond gel nail extensions by K. Allure, Enniscorthy"},
     {"page": "nails", "title": "French tip & nail art",
      "services": ["French Tip Add On", "Nail Art"],
-     "text": "A classic, coloured or sharp French tip, or custom nail art from simple accents to detailed designs. Send a picture of detailed art for a quote.",
+     "text": "A classic, coloured or sharp French Tip, or custom Nail Art from simple accents to detailed designs. Send a picture of detailed art for a quote.",
      "image": "edgy-black-nail-art.jpg", "alt": "Black almond gel nails with leopard print, chrome chain and cross charm nail art by K. Allure, Enniscorthy"},
     {"page": "nails", "title": "Removals & repairs",
      "services": ["BIAB Removal", "Gel Extensions Removal", "Nail Repair"],
@@ -201,20 +201,20 @@ TREATMENTS = [
 
 FAQS = {
     "nails": [
-        ("What is the difference between BIAB and gel extensions?",
-         "BIAB (builder in a bottle) is a strengthening base applied over your natural nails to help them grow. Gel extensions add length and shape beyond your natural nail."),
-        ("How much does nail art cost?",
-         "A French tip is a €5 add-on. Nail art pricing depends on the design, so send a picture for a quote, and add it to your booking to allow extra time."),
+        ("What is the difference between BIAB and Gel Extensions?",
+         "BIAB (builder in a bottle) is a strengthening base applied over your natural nails to help them grow. Gel Extensions add length and shape beyond your natural nail."),
+        ("How much does Nail Art cost?",
+         "A French Tip is a €5 add-on. Nail Art pricing depends on the design, so send a picture for a quote, and add it to your booking to allow extra time."),
         ("How often do I need a refill?",
          "Nails worn longer than 4 weeks are charged at full price, so most clients book their refill within 4 weeks."),
     ],
     "brows_lashes": [
-        ("Do I need a patch test for brow lamination, a lash lift or a tint?",
+        ("Do I need a patch test for Brow Lamination, a Lash Lift or a tint?",
          "Yes. Brow and lash appointments need a patch test at least 48 hours before your appointment."),
-        ("How long does a lash lift last?",
-         "A lash lift or Korean lash lift typically lasts 6 to 8 weeks with proper aftercare."),
-        ("What is the difference between a tint and a hybrid tint?",
-         "A standard tint colours the brow hairs. A hybrid tint stains the hairs and the skin underneath, for a fuller, longer-lasting, softly filled-in look."),
+        ("How long does a Lash Lift last?",
+         "A Lash Lift or Korean Lash Lift typically lasts 6 to 8 weeks with proper aftercare."),
+        ("What is the difference between a tint and a Hybrid Tint?",
+         "A standard tint colours the brow hairs. A Hybrid Tint stains the hairs and the skin underneath, for a fuller, longer-lasting, softly filled-in look."),
     ],
     "general": [
         ("Where is K. Allure?",
@@ -289,15 +289,15 @@ def index():
         {"title": "Nails", "url": url_for('nails'), "link": "See Nail Treatments",
          # Main sets only, so add-ons and repairs don't make it read "From €5"
          "price": price_from([n for t in TREATMENTS if t["title"] in ("BIAB", "Gel extensions") for n in t["services"]]),
-         "text": "BIAB and gel extensions built to last, finished in your colour, a French tip or custom nail art.",
+         "text": "BIAB and Gel Extensions built to last, finished in your colour, a French Tip or custom Nail Art.",
          "image": "work/edgy-black-nail-art.jpg", "alt": "Black gel nail art by K. Allure"},
         {"title": "Brows", "url": url_for('brows_lashes', _anchor='brows'), "link": "See Brow Treatments",
          "price": price_from([n for n, _, _ in services_named("Brows")[0]["prices"]]),
-         "text": "Brow lamination, wax and tint, and hybrid tint for fuller, defined brows shaped to suit your face.",
+         "text": "Brow Lamination, Wax and Tint, and Hybrid Tint for fuller, defined brows shaped to suit your face.",
          "image": "work/brow-lamination-subtle-before-after.jpg", "alt": "Brow lamination before and after by K. Allure"},
         {"title": "Lashes", "url": url_for('brows_lashes', _anchor='lashes'), "link": "See Lash Treatments",
          "price": price_from([n for n, _, _ in services_named("Lashes")[0]["prices"]]),
-         "text": "Lash lifts, Korean lash lifts and lash tints for a lifted, mascara-free look that lasts for weeks.",
+         "text": "Lash Lifts, Korean Lash Lifts and Lash Tints for a lifted, mascara-free look that lasts for weeks.",
          "image": "work/brow-lamination-lash-lift-combo.jpg", "alt": "Lash lift by K. Allure"},
     ]
     return render_template('index.html', specialities=specialities, neighbours=NEIGHBOURS,
