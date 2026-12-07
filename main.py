@@ -175,7 +175,7 @@ TREATMENTS = [
      "image": None, "alt": "Healthy natural nails after removal at K. Allure"},
     {"page": "brows", "title": "Brow lamination",
      "services": ["Brow Lamination"],
-     "text": "Restructures and sets brow hairs into a fuller, lifted, uniform shape, with brow mapping and styling. Brow Maintenance (€35) keeps them fresh between laminations.",
+     "text": "Restructures and sets brow hairs into a fuller, lifted, uniform shape, with brow mapping and styling. Brow Maintenance (€35) keeps them fresh between Laminations.",
      "image": "brow-lamination-before-after.jpg", "alt": "Before and after brow lamination by K. Allure, Enniscorthy"},
     {"page": "brows", "title": "Brow wax & tint",
      "services": ["Wax & Tint"],
