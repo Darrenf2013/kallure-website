@@ -652,8 +652,7 @@ html:not(.christmas) .xmas-only { display: none !important; }
     align-items: center;
     gap: 0.4rem;
     padding: 2rem;
-    /* White voucher with Christmas trees and baubles (static/img/voucher-christmas.svg) */
-    background: url("../img/voucher-christmas.svg") center / 100% 100% no-repeat, #fff;
+    background: #fff;
     color: var(--oxblood);
     border-radius: 6px;
     box-shadow: 0 30px 60px rgba(59, 21, 32, 0.18), 0 0 0 1px rgba(180, 138, 74, 0.25);
@@ -670,6 +669,8 @@ html:not(.christmas) .xmas-only { display: none !important; }
     pointer-events: none;
 }
 .voucher-card:hover { transform: rotate(0deg) scale(1.02); }
+/* Christmas trees and baubles on the voucher, in season only (static/img/voucher-christmas.svg) */
+.christmas .voucher-card { background: url("../img/voucher-christmas.svg") center / 100% 100% no-repeat, #fff; }
 .voucher-label {
     font-family: var(--serif);
     font-style: italic;

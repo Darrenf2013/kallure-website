@@ -10,16 +10,11 @@ app.config['TRUSTED_HOSTS'] = os.environ.get('TRUSTED_HOSTS', 'localhost,127.0.0
 
 BOOKING_URL = "https://bookings.gettimely.com/kallurenailslashesbrows/book"
 FACEBOOK_URL = "https://www.facebook.com/nailsbykarolina2/"
-# Karolina's email, shown in the footer, on About & Visit and in the privacy notice
-EMAIL = "Kkaorlina@gmail.com"
 # Karolina's Instagram
 INSTAGRAM_URL = "https://www.instagram.com/k.allure___/"
 
-# Timely's voucher shop for K. Allure. It works once Karolina sets up gift
-# vouchers in Timely with "sell online" switched on. Until then this stays None
-# and the voucher button sends people to Facebook to message her instead.
-# When ready: "https://book.gettimely.com/GiftVoucher/Purchase/314548"
-VOUCHER_URL = None
+# Timely's online gift voucher shop for K. Allure (any amount, paid online)
+VOUCHER_URL = "https://bookings.gettimely.com/kallurenailslashesbrows/bb/purchase?giftVoucherId=395722"
 
 
 ADDRESS = {
@@ -46,42 +41,42 @@ NEIGHBOURS = [
 SERVICES = [
     {
         "name": "Nails",
-        "intro": "BIAB and gel nail extensions in Enniscorthy, with detailed prep, cuticle care and a flawless finish in your chosen colour, French tip or custom nail art.",
+        "intro": "BIAB and Gel Nail Extensions in Enniscorthy, with detailed prep, cuticle care and a flawless finish in your chosen colour, French Tip or custom Nail Art.",
         "prices": [
-            ("BIAB fresh set", "1 hr", "€40"),
-            ("BIAB refill & plain colour", "1 hr 30 min", "€45"),
-            ("BIAB refill & French tip", "1 hr 45 min", "€50"),
-            ("BIAB refill & nail art", "1 hr 45 min", "€50"),
-            ("Gel extensions, short to medium", "2 hr", "€55"),
-            ("Gel extensions, medium to long", "2 hr 15 min", "€60"),
-            ("Gel extensions refill, short to medium", "2 hr", "€50"),
-            ("Gel extensions refill, medium to long", "2 hr 15 min", "€55"),
-            ("French tip add-on", "15 min", "€5"),
-            ("Nail art", "15 min", "Varies"),
-            ("Nail repair", "10 min", "€5"),
-            ("BIAB removal", "1 hr", "€15"),
-            ("Gel extensions removal", "1 hr 10 min", "€20"),
+            ("BIAB Fresh Set", "1 hr", "€40"),
+            ("BIAB Refill & Plain Colour Only", "1 hr 30 min", "€45"),
+            ("BIAB Refill + French Tip", "1 hr 45 min", "€50"),
+            ("BIAB Refill + Nail Art", "1 hr 45 min", "€50"),
+            ("Gel Extensions Short-Medium", "2 hr", "€55"),
+            ("Gel Extensions Medium-Long", "2 hr 15 min", "€60"),
+            ("Gel Extensions Refill Short-Medium", "2 hr", "€50"),
+            ("Gel Extensions Refill Medium-Long", "2 hr 15 min", "€55"),
+            ("French Tip Add On", "15 min", "€5"),
+            ("Nail Art", "15 min", "Varies"),
+            ("Nail Repair", "10 min", "€5"),
+            ("BIAB Removal", "1 hr", "€15"),
+            ("Gel Extensions Removal", "1 hr 10 min", "€20"),
         ],
     },
     {
         "name": "Brows",
-        "intro": "Brow lamination, wax and tint, and hybrid tint for fuller, defined brows shaped to suit your face.",
+        "intro": "Brow Lamination, Wax and Tint, and Hybrid Tint for fuller, defined brows shaped to suit your face.",
         "prices": [
-            ("Brow wax & tint", "30 min", "€20"),
-            ("Brow wax", "20 min", "€10"),
-            ("Brow tint", "20 min", "€10"),
-            ("Brow wax & hybrid tint", "30 min", "€25"),
-            ("Brow lamination", "1 hr", "€50"),
-            ("Brow maintenance", "45 min", "€35"),
+            ("Wax & Tint", "30 min", "€20"),
+            ("Brow Wax", "20 min", "€10"),
+            ("Brow Tint", "20 min", "€10"),
+            ("Wax & Hybrid Tint", "30 min", "€25"),
+            ("Brow Lamination", "1 hr", "€50"),
+            ("Brow Maintenance", "45 min", "€35"),
         ],
     },
     {
         "name": "Lashes",
-        "intro": "Lash lifts, Korean lash lifts and lash tints for a lifted, mascara-free look that lasts 6 to 8 weeks.",
+        "intro": "Lash Lifts, Korean Lash Lifts and Lash Tints for a lifted, mascara-free look that lasts 6 to 8 weeks.",
         "prices": [
-            ("Lash lift", "1 hr", "€50"),
-            ("Korean lash lift", "1 hr 10 min", "€55"),
-            ("Lash tint", "30 min", "€15"),
+            ("Lash Lift", "1 hr", "€50"),
+            ("Korean Lash Lift", "1 hr 10 min", "€55"),
+            ("Lash Tint", "30 min", "€15"),
         ],
     },
 ]
@@ -161,63 +156,63 @@ REVIEWS = [
 # Set "image" to a file in static/img/work/ when a photo is ready.
 TREATMENTS = [
     {"page": "nails", "title": "BIAB",
-     "services": ["BIAB fresh set", "BIAB refill & plain colour", "BIAB refill & French tip", "BIAB refill & nail art"],
+     "services": ["BIAB Fresh Set", "BIAB Refill & Plain Colour Only", "BIAB Refill + French Tip", "BIAB Refill + Nail Art"],
      "text": "Builder in a bottle strengthens your natural nails and helps them grow, finished in a glossy natural look or your chosen gel colour. Refills keep the structure balanced.",
      "image": "biab-refill-peach-floral.jpg", "alt": "Peach and pink BIAB nails with nail art by K. Allure, Enniscorthy"},
     {"page": "nails", "title": "Gel extensions",
-     "services": ["Gel extensions, short to medium", "Gel extensions, medium to long", "Gel extensions refill, short to medium", "Gel extensions refill, medium to long"],
+     "services": ["Gel Extensions Short-Medium", "Gel Extensions Medium-Long", "Gel Extensions Refill Short-Medium", "Gel Extensions Refill Medium-Long"],
      "text": "Custom length and shape built in high-quality gel, with detailed prep and cuticle care, finished in your colour or design. Short to medium, or medium to long.",
      "image": "autumn-red-gold-almond-extensions.jpg", "alt": "Burgundy almond gel nail extensions by K. Allure, Enniscorthy"},
     {"page": "nails", "title": "French tip & nail art",
-     "services": ["French tip add-on", "Nail art"],
-     "text": "A classic, coloured or sharp French tip, or custom nail art from simple accents to detailed designs. Send a picture of detailed art for a quote.",
+     "services": ["French Tip Add On", "Nail Art"],
+     "text": "A classic, coloured or sharp French Tip, or custom Nail Art from simple accents to detailed designs. Send a picture of detailed art for a quote.",
      "image": "edgy-black-nail-art.jpg", "alt": "Black almond gel nails with leopard print, chrome chain and cross charm nail art by K. Allure, Enniscorthy"},
     {"page": "nails", "title": "Removals & repairs",
-     "services": ["BIAB removal", "Gel extensions removal", "Nail repair"],
+     "services": ["BIAB Removal", "Gel Extensions Removal", "Nail Repair"],
      "text": "Safe, unhurried removal that protects your natural nails, finished with nourishing nail oil. Quick repairs for a broken nail.",
      "image": None, "alt": "Healthy natural nails after removal at K. Allure"},
     {"page": "brows", "title": "Brow lamination",
-     "services": ["Brow lamination", "Brow maintenance"],
-     "text": "Restructures and sets brow hairs into a fuller, lifted, uniform shape, with brow mapping and styling. Maintenance visits keep them fresh between laminations.",
+     "services": ["Brow Lamination"],
+     "text": "Restructures and sets brow hairs into a fuller, lifted, uniform shape, with brow mapping and styling. Brow Maintenance (€35) keeps them fresh between Laminations.",
      "image": "brow-lamination-before-after.jpg", "alt": "Before and after brow lamination by K. Allure, Enniscorthy"},
     {"page": "brows", "title": "Brow wax & tint",
-     "services": ["Brow wax & tint", "Brow wax", "Brow tint"],
-     "text": "Waxing to clean up and define your natural shape, with a custom tint for depth, colour and fullness.",
+     "services": ["Wax & Tint"],
+     "text": "Waxing to clean up and define your natural shape, with a custom Tint for depth, colour and fullness.",
      "image": None, "alt": "Brow wax and tint by K. Allure, Enniscorthy"},
     {"page": "brows", "title": "Hybrid tint",
-     "services": ["Brow wax & hybrid tint"],
-     "text": "A longer-lasting tint that stains both the brow hairs and the skin, for a softly filled-in, made-up look.",
+     "services": ["Wax & Hybrid Tint"],
+     "text": "A longer-lasting Tint that stains both the brow hairs and the skin, for a softly filled-in, made-up look.",
      "image": None, "alt": "Hybrid tinted brows by K. Allure, Enniscorthy"},
     {"page": "lashes", "title": "Lash lift",
-     "services": ["Lash lift"],
+     "services": ["Lash Lift"],
      "text": "Curls and lifts your natural lashes from the root for a mascara look without extensions. Lasts 6 to 8 weeks.",
      "image": "lash-lift-before-after.jpg", "alt": "Before and after a lash lift by K. Allure, Enniscorthy"},
     {"page": "lashes", "title": "Korean lash lift",
-     "services": ["Korean lash lift"],
+     "services": ["Korean Lash Lift"],
      "text": "A gentler technique with nourishing products for a softer, natural curl and a glossy finish. Lasts 6 to 8 weeks.",
      "image": "korean-lash-lift.jpg", "alt": "Softly curled, lifted lashes after a Korean lash lift by K. Allure, Enniscorthy"},
     {"page": "lashes", "title": "Lash tint",
-     "services": ["Lash tint"],
+     "services": ["Lash Tint"],
      "text": "Darkens and defines light lashes so you can skip the mascara. Lasts up to 4 to 6 weeks.",
      "image": None, "alt": "Lash tint by K. Allure, Enniscorthy"},
 ]
 
 FAQS = {
     "nails": [
-        ("What is the difference between BIAB and gel extensions?",
-         "BIAB (builder in a bottle) is a strengthening base applied over your natural nails to help them grow. Gel extensions add length and shape beyond your natural nail."),
-        ("How much does nail art cost?",
-         "A French tip is a €5 add-on. Nail art pricing depends on the design, so send a picture for a quote, and add it to your booking to allow extra time."),
+        ("What is the difference between BIAB and Gel Extensions?",
+         "BIAB (builder in a bottle) is a strengthening base applied over your natural nails to help them grow. Gel Extensions add length and shape beyond your natural nail."),
+        ("How much does Nail Art cost?",
+         "A French Tip is a €5 add-on. Nail Art pricing depends on the design, so send a picture for a quote, and add it to your booking to allow extra time."),
         ("How often do I need a refill?",
          "Nails worn longer than 4 weeks are charged at full price, so most clients book their refill within 4 weeks."),
     ],
     "brows_lashes": [
-        ("Do I need a patch test for brow lamination, a lash lift or a tint?",
+        ("Do I need a patch test for Brow Lamination, a Lash Lift or a Tint?",
          "Yes. Brow and lash appointments need a patch test at least 48 hours before your appointment."),
-        ("How long does a lash lift last?",
-         "A lash lift or Korean lash lift typically lasts 6 to 8 weeks with proper aftercare."),
-        ("What is the difference between a tint and a hybrid tint?",
-         "A standard tint colours the brow hairs. A hybrid tint stains the hairs and the skin underneath, for a fuller, longer-lasting, softly filled-in look."),
+        ("How long does a Lash Lift last?",
+         "A Lash Lift or Korean Lash Lift typically lasts 6 to 8 weeks with proper aftercare."),
+        ("What is the difference between a Tint and a Hybrid Tint?",
+         "A Standard Tint colours the brow hairs. A Hybrid Tint stains the hairs and the skin underneath, for a fuller, longer-lasting, softly filled-in look."),
     ],
     "general": [
         ("Where is K. Allure?",
@@ -225,7 +220,7 @@ FAQS = {
         ("How do I book a nail, brow or lash appointment?",
          "Book online through Timely, where you can see live availability and choose your service."),
         ("Can I buy a gift voucher?",
-         "Yes. Gift vouchers can be used for any nail, brow or lash treatment."),
+         "Yes. Gift vouchers can be used for any Nail, Brow or Lash Treatment."),
     ],
 }
 
@@ -278,7 +273,6 @@ def inject_globals():
         "booking_url": BOOKING_URL,
         "facebook_url": FACEBOOK_URL,
         "instagram_url": INSTAGRAM_URL,
-        "email": EMAIL,
         "year": date.today().year,
         "voucher_url": VOUCHER_URL,
         "karolina_photo": KAROLINA_PHOTO,
@@ -289,18 +283,18 @@ def inject_globals():
 @app.route('/')
 def index():
     specialities = [
-        {"title": "Nails", "url": url_for('nails'), "link": "See nail treatments",
+        {"title": "Nails", "url": url_for('nails'), "link": "See Nail Treatments",
          # Main sets only, so add-ons and repairs don't make it read "From €5"
          "price": price_from([n for t in TREATMENTS if t["title"] in ("BIAB", "Gel extensions") for n in t["services"]]),
-         "text": "BIAB and gel extensions built to last, finished in your colour, a French tip or custom nail art.",
+         "text": "BIAB and Gel Extensions built to last, finished in your colour, a French Tip or custom Nail Art.",
          "image": "work/edgy-black-nail-art.jpg", "alt": "Black gel nail art by K. Allure"},
-        {"title": "Brows", "url": url_for('brows_lashes', _anchor='brows'), "link": "See brow treatments",
+        {"title": "Brows", "url": url_for('brows_lashes', _anchor='brows'), "link": "See Brow Treatments",
          "price": price_from([n for n, _, _ in services_named("Brows")[0]["prices"]]),
-         "text": "Brow lamination, wax and tint, and hybrid tint for fuller, defined brows shaped to suit your face.",
+         "text": "Brow Lamination, Wax and Tint, and Hybrid Tint for fuller, defined brows shaped to suit your face.",
          "image": "work/brow-lamination-subtle-before-after.jpg", "alt": "Brow lamination before and after by K. Allure"},
-        {"title": "Lashes", "url": url_for('brows_lashes', _anchor='lashes'), "link": "See lash treatments",
+        {"title": "Lashes", "url": url_for('brows_lashes', _anchor='lashes'), "link": "See Lash Treatments",
          "price": price_from([n for n, _, _ in services_named("Lashes")[0]["prices"]]),
-         "text": "Lash lifts, Korean lash lifts and lash tints for a lifted, mascara-free look that lasts for weeks.",
+         "text": "Lash Lifts, Korean Lash Lifts and Lash Tints for a lifted, mascara-free look that lasts for weeks.",
          "image": "work/brow-lamination-lash-lift-combo.jpg", "alt": "Lash lift by K. Allure"},
     ]
     return render_template('index.html', specialities=specialities, neighbours=NEIGHBOURS,
